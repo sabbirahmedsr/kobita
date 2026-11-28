@@ -1,0 +1,247 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161920;
+  --hover: #202530;
+  --text: #eef0f4;
+  --muted: #9aa2b2;
+  --accent: #e2b857;
+  --border: rgba(255, 255, 255, 0.08);
+  --poem-size: 1.2rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hind Siliguri", sans-serif;
+  line-height: 1.7;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.sidebar-top h2 {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.poem-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.poem-link {
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 0.95rem;
+}
+
+.poem-link:hover {
+  background: var(--hover);
+}
+
+.poem-link.active {
+  background: rgba(226, 184, 87, 0.14);
+  border-color: rgba(226, 184, 87, 0.35);
+  color: var(--accent);
+}
+
+.author-box {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.author-name {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.author-bio {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.author-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.social-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.social-icon:hover {
+  color: var(--accent);
+  border-color: rgba(226, 184, 87, 0.35);
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 54px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--panel);
+}
+
+.topbar-title {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn,
+.small-btn {
+  background: var(--hover);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.poem-view {
+  max-width: 640px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.poem-cover {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.poem-title {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 1.85rem;
+  line-height: 1.35;
+  margin-bottom: 0.3rem;
+}
+
+.poem-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+}
+
+.poem-body {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: var(--poem-size);
+  line-height: 1.95;
+}
+
+.stanza {
+  margin-bottom: 0.4rem;
+}
+
+.dot-divider {
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.topic-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 2rem 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .mobile-only {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
