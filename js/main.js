@@ -1,10 +1,39 @@
 const sidebar = document.getElementById("sidebar");
+const backdrop = document.getElementById("nav-backdrop");
 const navEl = document.getElementById("poem-nav");
 const viewEl = document.getElementById("poem-view");
 const topbarTitle = document.getElementById("topbar-title");
+const openMenuBtn = document.getElementById("open-menu");
+const closeMenuBtn = document.getElementById("close-menu");
 
 let poems = [];
 let largeFont = false;
+
+function isCompactScreen() {
+  return window.innerWidth <= 820;
+}
+
+function openMobileNav() {
+  sidebar.classList.add("open");
+  backdrop.classList.add("active");
+}
+
+function closeMobileNav() {
+  sidebar.classList.remove("open");
+  backdrop.classList.remove("active");
+}
+
+function toggleNav() {
+  if (isCompactScreen()) {
+    if (sidebar.classList.contains("open")) {
+      closeMobileNav();
+    } else {
+      openMobileNav();
+    }
+  } else {
+    document.body.classList.toggle("nav-collapsed");
+  }
+}
 
 function formatPoem(raw) {
   const lines = (raw || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -62,7 +91,9 @@ function renderNav(activeId) {
   navEl.querySelectorAll(".poem-link").forEach((btn) => {
     btn.onclick = () => {
       showPoem(btn.dataset.id);
-      sidebar.classList.remove("open");
+      if (isCompactScreen()) {
+        closeMobileNav();
+      }
     };
   });
 }
@@ -74,33 +105,55 @@ function showPoem(id) {
   topbarTitle.textContent = poem.title;
   renderNav(id);
 
-  const img = poem.image
-    ? `<img class="poem-cover" src="${poem.image}" alt="${poem.title}" onerror="this.style.display='none'" />`
-    : "";
-
   const body = poem.text
     ? formatPoem(poem.text)
     : (poem.stanzas || []).map((s) => `<div class="stanza">${s.join("<br />")}</div>`).join("");
 
   viewEl.innerHTML = `
-    ${img}
     <h1 class="poem-title">${poem.title}</h1>
     ${poem.date ? `<p class="poem-date">${poem.date}</p>` : ""}
+    <hr class="poem-divider" />
     <div class="poem-body">${body}</div>
   `;
 }
 
-document.getElementById("open-menu").onclick = () => {
-  if (window.innerWidth <= 768) {
-    sidebar.classList.add("open");
-  } else {
-    sidebar.style.display = sidebar.style.display === "none" ? "flex" : "none";
-  }
+openMenuBtn.onclick = (e) => {
+  e.stopPropagation();
+  toggleNav();
 };
 
-document.getElementById("close-menu").onclick = () => {
-  sidebar.classList.remove("open");
+closeMenuBtn.onclick = () => {
+  closeMobileNav();
 };
+
+backdrop.onclick = () => {
+  closeMobileNav();
+};
+
+// Close popup when clicking outside the sidebar on compact screens
+document.addEventListener("click", (e) => {
+  if (!isCompactScreen()) return;
+  if (!sidebar.classList.contains("open")) return;
+
+  const clickedInsideSidebar = sidebar.contains(e.target);
+  const clickedMenuButton = openMenuBtn.contains(e.target);
+
+  if (!clickedInsideSidebar && !clickedMenuButton) {
+    closeMobileNav();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sidebar.classList.contains("open")) {
+    closeMobileNav();
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (!isCompactScreen()) {
+    closeMobileNav();
+  }
+});
 
 document.getElementById("font-toggle").onclick = () => {
   largeFont = !largeFont;
