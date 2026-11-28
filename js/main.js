@@ -157,7 +157,7 @@ window.addEventListener("resize", () => {
 
 document.getElementById("font-toggle").onclick = () => {
   largeFont = !largeFont;
-  document.documentElement.style.setProperty("--poem-size", largeFont ? "1.42rem" : "1.2rem");
+  document.documentElement.style.setProperty("--poem-scale", largeFont ? "1.18" : "1");
 };
 
 (async () => {

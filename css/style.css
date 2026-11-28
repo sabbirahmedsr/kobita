@@ -6,7 +6,8 @@
   --muted: #9aa2b2;
   --accent: #e2b857;
   --border: rgba(255, 255, 255, 0.08);
-  --poem-size: 1.2rem;
+  --poem-size: clamp(0.98rem, 3.35vw, 1.22rem);
+  --poem-scale: 1;
   --sidebar-w: 260px;
 }
 
@@ -252,8 +253,8 @@ body.nav-collapsed .main-area {
 
 .poem-body {
   font-family: "Noto Serif Bengali", serif;
-  font-size: var(--poem-size);
-  line-height: 1.95;
+  font-size: calc(var(--poem-size) * var(--poem-scale));
+  line-height: 1.9;
 }
 
 .stanza {
@@ -311,12 +312,13 @@ body.nav-collapsed .main-area {
   }
 
   .poem-view {
-    margin: 1.5rem auto;
-    padding: 0 1rem 2.5rem;
+    max-width: 100%;
+    margin: 1.25rem auto;
+    padding: 0 0.85rem 2.5rem;
   }
 
   .poem-title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
 }
 
