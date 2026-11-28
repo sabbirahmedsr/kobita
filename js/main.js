@@ -35,6 +35,21 @@ function toggleNav() {
   }
 }
 
+function getPoemIdFromUrl() {
+  const hashId = decodeURIComponent(window.location.hash.replace(/^#/, "").trim());
+  if (hashId) return hashId;
+
+  const params = new URLSearchParams(window.location.search);
+  return (params.get("p") || params.get("poem") || "").trim();
+}
+
+function setUrlForPoem(id) {
+  const newHash = `#${encodeURIComponent(id)}`;
+  if (window.location.hash !== newHash) {
+    history.replaceState(null, "", newHash);
+  }
+}
+
 function formatPoem(raw) {
   const lines = (raw || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   let html = "";
@@ -90,7 +105,7 @@ function renderNav(activeId) {
 
   navEl.querySelectorAll(".poem-link").forEach((btn) => {
     btn.onclick = () => {
-      showPoem(btn.dataset.id);
+      showPoem(btn.dataset.id, { updateUrl: true });
       if (isCompactScreen()) {
         closeMobileNav();
       }
@@ -98,12 +113,16 @@ function renderNav(activeId) {
   });
 }
 
-function showPoem(id) {
+function showPoem(id, { updateUrl = false } = {}) {
   const poem = poems.find((p) => p.id === id);
   if (!poem) return;
 
+  if (updateUrl) {
+    setUrlForPoem(poem.id);
+  }
+
   topbarTitle.textContent = poem.title;
-  renderNav(id);
+  renderNav(poem.id);
 
   const body = poem.text
     ? formatPoem(poem.text)
@@ -130,7 +149,6 @@ backdrop.onclick = () => {
   closeMobileNav();
 };
 
-// Close popup when clicking outside the sidebar on compact screens
 document.addEventListener("click", (e) => {
   if (!isCompactScreen()) return;
   if (!sidebar.classList.contains("open")) return;
@@ -149,6 +167,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+window.addEventListener("hashchange", () => {
+  const requestedId = getPoemIdFromUrl();
+  if (requestedId) {
+    showPoem(requestedId, { updateUrl: false });
+  }
+});
+
 window.addEventListener("resize", () => {
   if (!isCompactScreen()) {
     closeMobileNav();
@@ -162,6 +187,12 @@ document.getElementById("font-toggle").onclick = () => {
 
 (async () => {
   poems = await loadAllPoems(window.POEM_LIST || []);
-  if (poems.length) showPoem(poems[0].id);
-  else viewEl.innerHTML = "<p>কোনো কবিতা যুক্ত করা হয়নি।</p>";
+  if (!poems.length) {
+    viewEl.innerHTML = "<p>কোনো কবিতা যুক্ত করা হয়নি।</p>";
+    return;
+  }
+
+  const requestedId = getPoemIdFromUrl();
+  const initialPoem = poems.find((p) => p.id === requestedId) || poems[0];
+  showPoem(initialPoem.id, { updateUrl: false });
 })();
