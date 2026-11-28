@@ -1,3 +1,5 @@
+window.POEMS = window.POEMS || {};
+
 function loadPoemFile(src) {
   return new Promise((resolve, reject) => {
     const tag = document.createElement("script");
@@ -16,8 +18,10 @@ async function loadAllPoems(list) {
       console.warn("Could not load:", item.file);
     }
   }
-  return list.map((item) => ({
-    id: item.id,
-    ...window.POEMS[item.id]
-  })).filter((p) => p.title);
+  return list
+    .map((item) => ({
+      id: item.id,
+      ...(window.POEMS[item.id] || {})
+    }))
+    .filter((p) => p.title);
 }

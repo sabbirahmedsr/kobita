@@ -16,13 +16,13 @@
     <aside id="sidebar" class="sidebar" aria-label="কবিতার তালিকা">
       <div class="sidebar-top">
         <div class="brand-title">
-        <svg class="royal-pen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
-          <line x1="16" y1="8" x2="2" y2="22" />
-          <line x1="17.5" y1="15" x2="9" y2="15" />
-        </svg>
-        <h2>কবিতা</h2>
-      </div>
+          <svg class="royal-pen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+            <line x1="16" y1="8" x2="2" y2="22" />
+            <line x1="17.5" y1="15" x2="9" y2="15" />
+          </svg>
+          <h2>কবিতা</h2>
+        </div>
         <button id="close-menu" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
       </div>
       <nav id="poem-nav" class="poem-nav"></nav>
@@ -64,7 +64,10 @@
       <header class="topbar">
         <button id="open-menu" class="icon-btn" aria-label="Toggle menu">☰</button>
         <span id="topbar-title" class="topbar-title">কবিতা</span>
-        <button id="font-toggle" class="small-btn" aria-label="Change font size">A+</button>
+        <div class="font-controls" aria-label="Font size controls">
+          <button id="font-decrease" type="button" class="small-btn" aria-label="Decrease font size">−</button>
+          <button id="font-increase" type="button" class="small-btn" aria-label="Increase font size">+</button>
+        </div>
       </header>
 
       <article id="poem-view" class="poem-view"></article>

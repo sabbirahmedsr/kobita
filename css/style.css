@@ -6,7 +6,7 @@
   --muted: #9aa2b2;
   --accent: #e2b857;
   --border: rgba(255, 255, 255, 0.08);
-  --poem-size: clamp(0.98rem, 3.35vw, 1.22rem);
+  --poem-size: clamp(1rem, 1.15vw + 0.72rem, 1.28rem);
   --poem-scale: 1;
   --sidebar-w: 260px;
 }
@@ -23,6 +23,11 @@ body {
   font-family: "Hind Siliguri", sans-serif;
   line-height: 1.7;
   overflow-x: hidden;
+}
+
+body.nav-open {
+  overflow: hidden;
+  touch-action: none;
 }
 
 .layout {
@@ -46,6 +51,23 @@ body {
   z-index: 30;
   transform: translateX(0);
   transition: transform 0.22s ease;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .main-area {
@@ -88,10 +110,23 @@ body.nav-collapsed .main-area {
   margin-bottom: 1rem;
 }
 
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.royal-pen {
+  color: var(--accent);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(226, 184, 87, 0.25));
+}
+
 .sidebar-top h2 {
   font-family: "Noto Serif Bengali", serif;
   font-size: 1.25rem;
   color: var(--accent);
+  line-height: 1.2;
 }
 
 .poem-nav {
@@ -151,7 +186,6 @@ body.nav-collapsed .main-area {
   margin-top: 0.15rem;
 }
 
-
 .author-links {
   display: flex;
   align-items: center;
@@ -201,6 +235,12 @@ body.nav-collapsed .main-area {
   text-overflow: ellipsis;
 }
 
+.font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .icon-btn,
 .small-btn {
   background: var(--hover);
@@ -210,6 +250,11 @@ body.nav-collapsed .main-area {
   cursor: pointer;
   padding: 0.35rem 0.65rem;
   font-size: 0.9rem;
+}
+
+.small-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .mobile-only {
@@ -320,24 +365,4 @@ body.nav-collapsed .main-area {
   .poem-title {
     font-size: 1.5rem;
   }
-}
-
-
-.brand-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.royal-pen {
-  color: var(--accent);
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 6px rgba(226, 184, 87, 0.25));
-}
-
-.sidebar-top h2 {
-  font-family: "Noto Serif Bengali", serif;
-  font-size: 1.25rem;
-  color: var(--accent);
-  line-height: 1.2;
 }
