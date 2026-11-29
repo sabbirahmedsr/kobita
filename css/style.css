@@ -159,10 +159,11 @@ body.nav-collapsed .main-area {
 }
 
 .author-box {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.25rem;
-  border-top: 1px solid var(--border);
+  margin-top: auto;
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -171,14 +172,32 @@ body.nav-collapsed .main-area {
 
 .author-name {
   font-family: "Noto Serif Bengali", serif;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text);
-  line-height: 1;
+  line-height: 1.2;
   display: inline-flex;
   align-items: center;
-  transform: translateY(1px);
+  gap: 0.45rem;
+  margin: 0;
 }
+
+.author-name::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.author-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
 
 .author-bio {
   font-size: 0.8rem;
@@ -194,9 +213,9 @@ body.nav-collapsed .main-area {
 }
 
 .social-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: var(--hover);
   border: 1px solid var(--border);
   color: var(--muted);
@@ -204,13 +223,16 @@ body.nav-collapsed .main-area {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .social-icon:hover {
   color: var(--accent);
+  background: rgba(226, 184, 87, 0.1);
   border-color: rgba(226, 184, 87, 0.35);
+  transform: translateY(-1px);
 }
+
 
 .topbar {
   position: sticky;
