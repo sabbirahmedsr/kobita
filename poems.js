@@ -1,6 +1,10 @@
 window.POEMS = window.POEMS || {};
 
-window.POEM_LIST = [
+window.POEM_LIST = [  
+  {
+    id: "অপেক্ষা",
+    file: "data/অপেক্ষা.js"
+  }, 
   {
     id: "বারো_বছর",
     file: "data/বারো_বছর.js"
@@ -50,6 +54,10 @@ window.POEM_LIST = [
     file: "data/কি.js"
   },
   {
+    id: "আব্বু_তুমি",
+    file: "data/আব্বু_তুমি.js"
+  }, 
+  {
     id: "মিথ্যেবাদী_মা",
     file: "data/মিথ্যেবাদী_মা.js"
   },
@@ -88,12 +96,62 @@ window.POEM_LIST = [
   {
     id: "চোর",
     file: "data/চোর.js"
-  },
+  },      
+  {
+    id: "প্রতীক্ষা",
+    file: "data/প্রতীক্ষা.js"
+  },    
+  {
+    id: "মা",
+    file: "data/মা.js"
+  },      
+  {
+    id: "অসমাপ্ত_সমাপ্তি",
+    file: "data/অসমাপ্ত_সমাপ্তি.js"
+  },    
+  {
+    id: "অনুতাপ",
+    file: "data/অনুতাপ.js"
+  },      
+  {
+    id: "উপদেশ",
+    file: "data/উপদেশ.js"
+  },      
+  {
+    id: "পথভ্রান্তি",
+    file: "data/পথভ্রান্তি.js"
+  },      
+  {
+    id: "একাকীত্ব",
+    file: "data/একাকীত্ব.js"
+  },      
+  {
+    id: "গুনাহগার",
+    file: "data/গুনাহগার.js"
+  },      
+  {
+    id: "তওবাহ",
+    file: "data/তওবাহ.js"
+  },     
+  {
+    id: "মুক্তি",
+    file: "data/মুক্তি.js"
+  }, 
+  {
+    id: "জীবনযুদ্ধ",
+    file: "data/জীবনযুদ্ধ.js"
+  }, 
+  {
+    id: "পোড়া_কপাল",
+    file: "data/পোড়া_কপাল.js"
+  },     
+  {
+    id: "অপেক্ষা_সনেট",
+    file: "data/অপেক্ষা_সনেট.js"
+  },   
   
   {
     id: "About",
     file: "data/About.js"
-  }    
-
-  
+  }      
 ];
