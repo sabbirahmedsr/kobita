@@ -12,7 +12,9 @@ const MIN_SCALE = 0.85;
 const MAX_SCALE = 1.45;
 const STEP_SCALE = 0.08;
 
-let poems = [];
+const poemCatalog = (window.POEM_LIST || []).map(getPoemMeta);
+let activeRequestToken = 0;
+let currentPoemId = null;
 
 function getDefaultScale() {
   return window.innerWidth >= 1024 ? 1.06 : 1.0;
@@ -70,16 +72,42 @@ function setUrlForPoem(id) {
   }
 }
 
+function parsePoemLine(rawLine) {
+  const trimmed = rawLine.trim();
+  if (!trimmed) return null;
+
+  if (trimmed === "." || trimmed === "...") {
+    return { type: "dot", value: trimmed };
+  }
+
+  const hasIndent = trimmed.startsWith(">");
+  const text = hasIndent ? trimmed.slice(1).trim() : trimmed;
+
+  return {
+    type: "verse",
+    text,
+    indented: hasIndent
+  };
+}
+
+function renderStanza(verseItems) {
+  const formattedLines = verseItems.map((item) => {
+    const indentClass = item.indented ? ' class="poem-indent"' : "";
+    return `<span${indentClass}>${item.text}</span>`;
+  });
+  return `<div class="stanza">${formattedLines.join("<br />")}</div>`;
+}
+
 function formatPoem(raw) {
-  const lines = (raw || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = (raw || "").split(/\r?\n/);
   let html = "";
-  let linesBuffer = [];
+  let stanzaBuffer = [];
   let dots = 0;
 
-  const flushLines = () => {
-    if (linesBuffer.length) {
-      html += `<div class="stanza">${linesBuffer.join("<br />")}</div>`;
-      linesBuffer = [];
+  const flushStanza = () => {
+    if (stanzaBuffer.length) {
+      html += renderStanza(stanzaBuffer);
+      stanzaBuffer = [];
     }
   };
 
@@ -90,10 +118,13 @@ function formatPoem(raw) {
     dots = 0;
   };
 
-  for (const line of lines) {
-    if (line === "." || line === "...") {
-      flushLines();
-      dots += line === "..." ? 3 : 1;
+  for (const rawLine of lines) {
+    const parsed = parsePoemLine(rawLine);
+    if (!parsed) continue;
+
+    if (parsed.type === "dot") {
+      flushStanza();
+      dots += parsed.value === "..." ? 3 : 1;
       if (dots >= 3) {
         html += `
           <div class="topic-gap" aria-hidden="true">
@@ -106,20 +137,20 @@ function formatPoem(raw) {
       }
     } else {
       flushSingleDot();
-      linesBuffer.push(line);
+      stanzaBuffer.push(parsed);
     }
   }
 
-  flushLines();
+  flushStanza();
   flushSingleDot();
   return html;
 }
 
-function renderNav(activeId) {
-  navEl.innerHTML = poems
+function renderNavOnce() {
+  navEl.innerHTML = poemCatalog
     .map(
-      (p) =>
-        `<button class="poem-link ${p.id === activeId ? "active" : ""}" data-id="${p.id}">${p.title}</button>`
+      (item) =>
+        `<button type="button" class="poem-link" data-id="${item.id}">${item.title}</button>`
     )
     .join("");
 
@@ -133,20 +164,32 @@ function renderNav(activeId) {
   });
 }
 
-function showPoem(id, { updateUrl = false } = {}) {
-  const poem = poems.find((p) => p.id === id);
-  if (!poem) return;
+function setActiveNavButton(activeId) {
+  currentPoemId = activeId;
+  navEl.querySelectorAll(".poem-link").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.id === activeId);
+  });
+}
 
-  if (updateUrl) {
-    setUrlForPoem(poem.id);
-  }
+function renderSpinner(titleText = "কবিতা লোড হচ্ছে...") {
+  viewEl.innerHTML = `
+    <div class="poem-loader" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>${titleText}</span>
+    </div>
+  `;
+}
 
-  topbarTitle.textContent = poem.title;
-  renderNav(poem.id);
-
+function renderPoemContent(poem) {
   const body = poem.text
     ? formatPoem(poem.text)
-    : (poem.stanzas || []).map((s) => `<div class="stanza">${s.join("<br />")}</div>`).join("");
+    : (poem.stanzas || [])
+        .map((s) =>
+          renderStanza(
+            s.map((line) => parsePoemLine(String(line))).filter((item) => item && item.type === "verse")
+          )
+        )
+        .join("");
 
   const coverHtml = poem.image
     ? `<img class="poem-cover" src="${poem.image}" alt="${poem.title}" />`
@@ -159,8 +202,44 @@ function showPoem(id, { updateUrl = false } = {}) {
     <hr class="poem-divider" />
     <div class="poem-body">${body}</div>
   `;
+}
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+async function showPoem(id, { updateUrl = false } = {}) {
+  const meta = poemCatalog.find((item) => item.id === id);
+  if (!meta) return;
+
+  if (updateUrl) {
+    setUrlForPoem(meta.id);
+  }
+
+  setActiveNavButton(meta.id);
+  topbarTitle.textContent = meta.title;
+
+  const cached = getLoadedPoem(meta);
+  if (cached) {
+    renderPoemContent(cached);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const requestToken = ++activeRequestToken;
+  renderSpinner(`${meta.title} লোড হচ্ছে...`);
+
+  try {
+    const poem = await loadPoemScript(meta);
+    if (requestToken !== activeRequestToken) return;
+
+    if (!poem) {
+      viewEl.innerHTML = "<p>কবিতাটি লোড করা যায়নি।</p>";
+      return;
+    }
+
+    renderPoemContent(poem);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    if (requestToken !== activeRequestToken) return;
+    viewEl.innerHTML = "<p>কবিতাটি লোড করতে সমস্যা হয়েছে।</p>";
+  }
 }
 
 openMenuBtn.onclick = (e) => {
@@ -196,7 +275,7 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("hashchange", () => {
   const requestedId = getPoemIdFromUrl();
-  if (requestedId) {
+  if (requestedId && requestedId !== currentPoemId) {
     showPoem(requestedId, { updateUrl: false });
   }
 });
@@ -216,15 +295,17 @@ if (fontIncreaseBtn) {
 }
 
 applyPoemScale(poemScale);
+renderNavOnce();
 
 (async () => {
-  poems = await loadAllPoems(window.POEM_LIST || []);
-  if (!poems.length) {
+  if (!poemCatalog.length) {
     viewEl.innerHTML = "<p>কোনো কবিতা যুক্ত করা হয়নি।</p>";
     return;
   }
 
   const requestedId = getPoemIdFromUrl();
-  const initialPoem = poems.find((p) => p.id === requestedId) || poems[0];
-  showPoem(initialPoem.id, { updateUrl: false });
+  const initialItem = poemCatalog.find((item) => item.id === requestedId) || poemCatalog[0];
+
+  await showPoem(initialItem.id, { updateUrl: false });
+  prefetchRemainingPoems(poemCatalog, initialItem.id);
 })();

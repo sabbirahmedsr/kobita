@@ -1,0 +1,86 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161920;
+  --hover: #202530;
+  --text: #e8eaed;
+  --muted: #9aa2b2;
+  --accent: #e2b857;
+  --border: rgba(255, 255, 255, 0.08);
+  --poem-size: clamp(1.04rem, 1.1vw + 0.78rem, 1.32rem);
+  --poem-scale: 1;
+  --sidebar-w: 260px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hind Siliguri", sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.nav-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.icon-btn,
+.small-btn {
+  background: var(--hover);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.9rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover,
+.small-btn:hover:not(:disabled) {
+  background: rgba(226, 184, 87, 0.12);
+  border-color: rgba(226, 184, 87, 0.35);
+}
+
+.small-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.poem-loader {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(226, 184, 87, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

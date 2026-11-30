@@ -1,5 +1,5 @@
 window.POEMS["মা"] = {
-  title: "মা [সনেট]",  
+  title: "মা",  
   date: "আনুমানিক ২০১৪",
   text: 
 `
